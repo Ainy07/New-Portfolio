@@ -179,7 +179,6 @@ export const SKILL_CATEGORIES = [
       "AWS S3",
       "AWS Infrastructure",
       "Docker",
-      "Redis",
       "CI/CD",
       "GitHub Actions",
       "Cloud Deployment",
