@@ -10,7 +10,9 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/ainy-gupta-882917242/",
   github: "https://github.com/ainy07",
   resumeUrl:
-    "https://drive.google.com/file/d/1OpdUnM_JSTfUuYS2k_gJaF42OoOQrYhq/view?usp=sharing",
+    // "https://drive.google.com/file/d/1OpdUnM_JSTfUuYS2k_gJaF42OoOQrYhq/view?usp=sharing",
+    "https://drive.google.com/file/d/1xVIt37MWyU_RymGeJEeTaKeyL-VJebJ4/view?usp=drive_link",
+
   photo: "/profile.jpeg",
   heroHighlights: [
     "2.4+ Years of Professional Experience",
