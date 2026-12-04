@@ -156,10 +156,10 @@ function Hero() {
                     </p>
                     <div className="flex gap-2 mt-2.5">
                       <span className="accent-badge text-[10px] font-semibold px-2 py-0.5 rounded-md">
-                        80–83% API Speedup
+                        Scalable APIs
                       </span>
                       <span className="coral-badge text-[10px] font-semibold px-2 py-0.5 rounded-md">
-                        RAG &amp; Agents
+                        RAG &amp; Agentic AI
                       </span>
                     </div>
                   </div>
