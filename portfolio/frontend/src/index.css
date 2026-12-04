@@ -1,10 +1,42 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --accent-primary: #6366f1;
-  --accent-light: #818cf8;
-  --accent-dark: #4338ca;
-  --accent-rgb: 99, 102, 241;
+  --bg-base: #faf7f4;
+  --bg-elevated: rgba(255, 255, 255, 0.74);
+  --bg-nav: rgba(250, 247, 244, 0.84);
+  --border-glass: rgba(31, 36, 45, 0.1);
+  --border-glass-hover: rgba(242, 132, 102, 0.45);
+  --shadow-glass: 0 8px 30px rgba(31, 36, 45, 0.06);
+  --shadow-glass-hover: 0 14px 36px rgba(139, 126, 200, 0.14);
+  --accent-primary: #8b7ec8;
+  --accent-secondary: #f28466;
+  --accent-soft-bg: rgba(139, 126, 200, 0.12);
+  --accent-soft-border: rgba(139, 126, 200, 0.28);
+  --accent-text: #5b4d9e;
+  --coral-soft-bg: rgba(242, 132, 102, 0.12);
+  --coral-soft-border: rgba(242, 132, 102, 0.3);
+  --coral-text: #c8563a;
+  --grid-line: rgba(31, 36, 45, 0.04);
+}
+
+.dark {
+  --bg-base: #111216;
+  --bg-elevated: rgba(26, 27, 34, 0.72);
+  --bg-nav: rgba(17, 18, 22, 0.82);
+  --border-glass: rgba(255, 255, 255, 0.09);
+  --border-glass-hover: rgba(242, 132, 102, 0.42);
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --shadow-glass-hover: 0 14px 40px rgba(167, 139, 250, 0.14);
+  --accent-primary: #a78bfa;
+  --accent-secondary: #fb9278;
+  --accent-soft-bg: rgba(167, 139, 250, 0.14);
+  --accent-soft-border: rgba(167, 139, 250, 0.28);
+  --accent-text: #c4b5fd;
+  --coral-soft-bg: rgba(251, 146, 120, 0.14);
+  --coral-soft-border: rgba(251, 146, 120, 0.3);
+  --coral-text: #fda992;
+  --grid-line: rgba(255, 255, 255, 0.03);
 }
 
 html {
@@ -13,65 +45,88 @@ html {
 
 body {
   font-family: "Inter", system-ui, -apple-system, sans-serif;
-  background-color: #000000;
-  color: #e5e7eb;
+  background-color: var(--bg-base);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
 }
 
-/* Accent is used ONLY for: icons, borders, progress fills, and badges
-   with a fixed dark text color calculated for contrast. Never for
-   plain body text color, so any chosen accent stays readable. */
-
-.text-accent {
-  color: var(--accent-light);
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-.bg-accent {
-  background-color: var(--accent-primary);
+/* Sophisticated Warm Off-white / Dark Graphite ambient backdrop */
+.ambient-bg {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(167, 139, 250, 0.12), transparent 38%),
+    radial-gradient(circle at 86% 18%, rgba(242, 132, 102, 0.11), transparent 36%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
 }
 
-.border-accent {
-  border-color: var(--accent-primary);
-}
-
-.accent-badge {
-  background-color: rgba(var(--accent-rgb), 0.15);
-  color: var(--accent-light);
-  border: 1px solid rgba(var(--accent-rgb), 0.3);
-}
-
+/* Balanced Glassmorphism Surfaces */
 .glass-card {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px) saturate(150%);
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-  transition: all 0.3s ease;
+  background: var(--bg-elevated);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease;
 }
 
-.glass-card:hover {
-  border-color: rgba(var(--accent-rgb), 0.4);
-  box-shadow: 0 12px 40px rgba(var(--accent-rgb), 0.15);
-  transform: translateY(-4px);
+.glass-card-hover:hover {
+  border-color: var(--border-glass-hover);
+  box-shadow: var(--shadow-glass-hover);
+  transform: translateY(-3px);
 }
 
-.glass {
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.glass-nav {
+  background: var(--bg-nav);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-color: var(--border-glass);
 }
 
 .accent-gradient {
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
 }
 
 .accent-gradient-text {
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+.accent-badge {
+  background-color: var(--accent-soft-bg);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-soft-border);
+}
+
+.coral-badge {
+  background-color: var(--coral-soft-bg);
+  color: var(--coral-text);
+  border: 1px solid var(--coral-soft-border);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s ease-out forwards;
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -81,7 +136,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--accent-primary);
-  border-radius: 10px;
-  opacity: 0.5;
+  background: rgba(139, 126, 200, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 132, 102, 0.65);
 }

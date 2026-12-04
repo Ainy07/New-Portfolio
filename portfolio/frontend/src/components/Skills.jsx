@@ -1,142 +1,287 @@
+import { useState } from "react";
 import {
-  SiPython,
-  SiDjango,
-  SiFastapi,
-  SiFirebase,
-  SiGithubactions,
-  SiDocker,
-  SiMysql,
-  SiPostgresql,
-  SiMongodb,
-  SiRedis,
-  SiGit,
-  SiGithub,
-  SiPostman,
-  SiPytest,
-  SiJson,
-  SiPandas,
-  SiNumpy,
-  SiHtml5,
   SiCss,
-  SiBootstrap,
+  SiDjango,
+  SiDocker,
+  SiFastapi,
+  SiFlask,
+  SiGithubactions,
+  SiGrafana,
+  SiHtml5,
   SiJavascript,
+  SiLangchain,
+  SiMongodb,
+  SiMysql,
+  SiNeo4J,
+  SiPostgresql,
+  SiPython,
   SiReact,
+  SiRedis,
+  SiSqlalchemy,
+  SiStreamlit,
 } from "react-icons/si";
-import { TbApi, TbLock, TbShieldLock, TbGauge, TbCloudLock, TbClockHour4, TbTestPipe, TbBrandVscode, TbChartLine, TbBrandAws } from "react-icons/tb";
+import {
+  TbActivityHeartbeat,
+  TbApi,
+  TbBolt,
+  TbBrain,
+  TbBrandAws,
+  TbCloudUpload,
+  TbCompass,
+  TbCpu,
+  TbDatabase,
+  TbFileText,
+  TbGitBranch,
+  TbLayersIntersect,
+  TbLock,
+  TbRobot,
+  TbSearch,
+  TbServer,
+  TbShieldCheck,
+  TbSparkles,
+  TbTerminal2,
+  TbVectorTriangle,
+} from "react-icons/tb";
+import { EXPLORED_TECHNOLOGIES, SKILL_CATEGORIES } from "../data/portfolioData";
+import Reveal from "./Reveal";
+import SkillConstellation3D from "./SkillConstellation3D";
+import TiltCard from "./TiltCard";
 
-const skillCategories = [
-  {
-    title: "Backend & APIs",
-    skills: [
-      { name: "Python", icon: SiPython },
-      { name: "Django", icon: SiDjango },
-      { name: "DRF", icon: TbApi },
-      { name: "FastAPI", icon: SiFastapi },
-      { name: "REST APIs", icon: TbApi },
-      { name: "Authentication", icon: TbLock },
-      { name: "Encryption", icon: TbShieldLock },
-      { name: "Rate Limiting", icon: TbGauge },
-    ],
-  },
-  {
-    title: "Cloud & DevOps",
-    skills: [
-      { name: "AWS", icon: TbBrandAws },
-      { name: "Firebase", icon: SiFirebase },
-      { name: "GitHub Actions", icon: SiGithubactions },
-      { name: "Docker", icon: SiDocker },
-      { name: "Deployment", icon: TbCloudLock },
-      { name: "Cloud Security", icon: TbShieldLock },
-    ],
-  },
-  {
-    title: "Databases",
-    skills: [
-      { name: "MySQL", icon: SiMysql },
-      { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "MongoDB", icon: SiMongodb },
-      { name: "Django ORM", icon: SiDjango },
-    ],
-  },
-  {
-    title: "Caching & Tools",
-    skills: [
-      { name: "Redis", icon: SiRedis },
-      { name: "Cron Jobs", icon: TbClockHour4 },
-      { name: "Git", icon: SiGit },
-      { name: "GitHub", icon: SiGithub },
-      { name: "Postman", icon: SiPostman },
-      { name: "Pytest", icon: SiPytest },
-      { name: "Unit Testing", icon: TbTestPipe },
-      { name: "JSON", icon: SiJson },
-      { name: "VS Code", icon: TbBrandVscode },
-    ],
-  },
-  {
-    title: "Data & Analytics",
-    skills: [
-      { name: "Pandas", icon: SiPandas },
-      { name: "NumPy", icon: SiNumpy },
-      { name: "Matplotlib", icon: TbChartLine },
-    ],
-  },
-  {
-    title: "Frontend",
-    skills: [
-      { name: "HTML", icon: SiHtml5 },
-      { name: "CSS", icon: SiCss },
-      { name: "Bootstrap", icon: SiBootstrap },
-      { name: "AJAX", icon: TbApi },
-      { name: "React (Basic)", icon: SiReact },
-      { name: "JavaScript", icon: SiJavascript },
-    ],
-  },
-];
+const SKILL_ICON_MAP = {
+  Python: SiPython,
+  Django: SiDjango,
+  FastAPI: SiFastapi,
+  Flask: SiFlask,
+  DRF: TbApi,
+  "REST APIs": TbApi,
+  SQLAlchemy: SiSqlalchemy,
+  Microservices: TbLayersIntersect,
+  "System Design": TbServer,
+  "API Optimization": TbBolt,
+  "API Security": TbShieldCheck,
+  JWT: TbLock,
+  RBAC: TbShieldCheck,
+  "Asynchronous Programming": TbCpu,
+  "Background Processing": TbTerminal2,
 
-function SkillCard({ name, icon: Icon }) {
-  return (
-    <div className="glass-card rounded-xl p-2.5 flex flex-col items-center gap-1.5 hover:-translate-y-1 transition-all duration-300">
-      <div
-        className="w-9 h-9 rounded-full flex items-center justify-center text-lg"
-        style={{ backgroundColor: "rgba(var(--accent-rgb), 0.12)", color: "var(--accent-light)" }}
-      >
-        <Icon />
-      </div>
-      <span className="text-[10px] font-medium text-gray-300 text-center leading-tight">
-        {name}
-      </span>
-    </div>
-  );
-}
+  LLMs: TbBrain,
+  "GPT Models": TbSparkles,
+  "Generative AI": TbSparkles,
+  "Prompt Engineering": TbFileText,
+  "Advanced Prompt Engineering": TbFileText,
+  Embeddings: TbVectorTriangle,
+  RAG: TbSearch,
+  "Agentic RAG": TbRobot,
+  "Agentic AI": TbRobot,
+  "AI Agents": TbRobot,
+  "Tool Calling": TbApi,
+  MCP: TbGitBranch,
+  "AI Guardrails": TbShieldCheck,
+  "Document Intelligence": TbFileText,
+  "AI-powered Document Processing": TbFileText,
+
+  PostgreSQL: SiPostgresql,
+  MySQL: SiMysql,
+  MongoDB: SiMongodb,
+  Neo4j: SiNeo4J,
+  pgvector: TbVectorTriangle,
+  Redis: SiRedis,
+  "Vector Databases": TbDatabase,
+  SQL: TbDatabase,
+  "Semantic Search": TbSearch,
+  "Vector Storage": TbDatabase,
+  "Database Schema Design": TbServer,
+
+  LangChain: SiLangchain,
+  LangGraph: TbGitBranch,
+  "Sentence Transformers": TbVectorTriangle,
+  "Batch Processing": TbCpu,
+
+  Langfuse: TbActivityHeartbeat,
+  RAGAS: TbActivityHeartbeat,
+  Logfire: TbActivityHeartbeat,
+  Grafana: SiGrafana,
+  "LLM Observability": TbActivityHeartbeat,
+  "LLM Evaluation": TbActivityHeartbeat,
+  "RAG Evaluation": TbActivityHeartbeat,
+  "AI Application Monitoring": TbActivityHeartbeat,
+  "Prompt Tracking": TbFileText,
+
+  "AWS EC2": TbBrandAws,
+  "AWS S3": TbBrandAws,
+  "AWS Infrastructure": TbBrandAws,
+  Docker: SiDocker,
+  "CI/CD": TbGitBranch,
+  "GitHub Actions": SiGithubactions,
+  "Cloud Deployment": TbCloudUpload,
+  "Production Deployment": TbCloudUpload,
+
+  "React.js": SiReact,
+  JavaScript: SiJavascript,
+  HTML: SiHtml5,
+  CSS: SiCss,
+
+  Docling: TbFileText,
+  FAISS: TbVectorTriangle,
+  Streamlit: SiStreamlit,
+};
+
+const CATEGORY_ICON_MAP = {
+  backend: TbServer,
+  "ai-genai": TbBrain,
+  databases: TbDatabase,
+  "ai-frameworks": TbGitBranch,
+  llmops: TbActivityHeartbeat,
+  "cloud-devops": TbBrandAws,
+  frontend: SiReact,
+};
 
 function Skills() {
-  return (
-    <section id="skills" className="py-24 px-6 md:px-12 bg-black">
-      <div className="max-w-3xl mx-auto text-center mb-16">
-        <p className="text-accent font-medium mb-2 tracking-wide">What I know</p>
-        <h2 className="text-3xl font-bold text-white">My Skills</h2>
-        <p className="text-gray-500 mt-3 max-w-xl mx-auto">
-          The tools and technologies I use to design, build, and ship backend systems.
-        </p>
-      </div>
+  const [selectedCategory, setSelectedCategory] = useState("all");
 
-      <div className="max-w-5xl mx-auto space-y-12">
-        {skillCategories.map((category) => (
-          <div key={category.title}>
-            <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-5 flex items-center gap-3">
-              <span
-                className="w-1.5 h-1.5 rounded-full"
-                style={{ backgroundColor: "var(--accent-primary)" }}
-              ></span>
+  const visibleCategories =
+    selectedCategory === "all"
+      ? SKILL_CATEGORIES
+      : SKILL_CATEGORIES.filter((cat) => cat.id === selectedCategory);
+
+  return (
+    <section id="skills" className="py-20 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto space-y-10">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="text-xs font-mono uppercase tracking-widest text-[#5b4d9e] dark:text-[#c4b5fd] font-semibold mb-2">
+              Technical Skills
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+              Backend, AI &amp; Cloud Stack
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+              Technologies and engineering disciplines used across production backend services and AI systems.
+            </p>
+          </div>
+        </div>
+
+        {/* Interactive 3D Skill Constellation */}
+        <Reveal>
+          <SkillConstellation3D
+            selectedCategory={selectedCategory}
+            onSelectCategory={setSelectedCategory}
+          />
+        </Reveal>
+
+        {/* Interactive Category Filter */}
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Skill categories">
+          <button
+            type="button"
+            onClick={() => setSelectedCategory("all")}
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              selectedCategory === "all"
+                ? "accent-gradient text-white shadow-sm"
+                : "glass-card text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+            }`}
+          >
+            All Categories
+          </button>
+          {SKILL_CATEGORIES.map((category) => (
+            <button
+              key={category.id}
+              type="button"
+              onClick={() => setSelectedCategory(category.id)}
+              className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                selectedCategory === category.id
+                  ? "accent-gradient text-white shadow-sm"
+                  : "glass-card text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+              }`}
+            >
               {category.title}
-            </h3>
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
-              {category.skills.map((skill) => (
-                <SkillCard key={skill.name} name={skill.name} icon={skill.icon} />
-              ))}
+            </button>
+          ))}
+        </div>
+
+        {/* Skill Category Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {visibleCategories.map((category) => {
+            const CategoryIcon = CATEGORY_ICON_MAP[category.id] || TbServer;
+            return (
+              <TiltCard
+                key={category.id}
+                className="glass-card glass-card-hover rounded-2xl p-6 sm:p-7 flex flex-col"
+              >
+                <div className="flex items-start justify-between gap-4 mb-5">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl accent-badge flex items-center justify-center flex-shrink-0">
+                      <CategoryIcon size={20} />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                        {category.title}
+                      </h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-400">
+                        {category.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 text-slate-600 dark:text-slate-400">
+                    {category.skills.length}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => {
+                    const SkillIcon = SKILL_ICON_MAP[skill] || TbSparkles;
+                    return (
+                      <span
+                        key={skill}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white/60 dark:bg-white/[0.04] text-slate-800 dark:text-slate-200 border border-slate-900/10 dark:border-white/10 hover:border-[#f28466]/40 transition-colors"
+                      >
+                        <SkillIcon
+                          size={14}
+                          className="text-[#5b4d9e] dark:text-[#c4b5fd] flex-shrink-0"
+                        />
+                        {skill}
+                      </span>
+                    );
+                  })}
+                </div>
+              </TiltCard>
+            );
+          })}
+        </div>
+
+        {/* Explored Technologies (Kept Separate) */}
+        <div className="glass-card rounded-2xl p-6 sm:p-7">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl accent-badge flex items-center justify-center flex-shrink-0">
+                <TbCompass size={20} />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  {EXPLORED_TECHNOLOGIES.title}
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400">
+                  {EXPLORED_TECHNOLOGIES.subtitle}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {EXPLORED_TECHNOLOGIES.skills.map((skill) => {
+                const SkillIcon = SKILL_ICON_MAP[skill] || TbSparkles;
+                return (
+                  <span
+                    key={skill}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium accent-badge"
+                  >
+                    <SkillIcon size={14} />
+                    {skill}
+                  </span>
+                );
+              })}
             </div>
           </div>
-        ))}
+        </div>
       </div>
     </section>
   );

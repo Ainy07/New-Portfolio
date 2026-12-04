@@ -1,112 +1,140 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
 import { useTheme } from "../context/ThemeContext";
+import { PROFILE } from "../data/portfolioData";
+
+const NAV_LINKS = [
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Experience", href: "#experience" },
+  { name: "Projects", href: "#projects" },
+  { name: "Education", href: "#education" },
+  { name: "Contact", href: "#contact" },
+];
 
 function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [showColorPicker, setShowColorPicker] = useState(false);
-  const { darkMode, setDarkMode, accent, setAccent, accentColors } = useTheme();
+  const { theme, toggleTheme } = useTheme();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      const scrollY = window.scrollY + 140;
+      for (let i = NAV_LINKS.length - 1; i >= 0; i--) {
+        const id = NAV_LINKS[i].href.slice(1);
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollY) {
+          setActiveSection(id);
+          break;
+        }
+      }
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Experience", href: "#experience" },
-    { name: "Projects", href: "#projects" },
-    { name: "Contact", href: "#contact" },
-  ];
-
   return (
-    <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        scrolled ? "glass shadow-lg py-3" : "bg-transparent py-5"
-      }`}
-    >
-      <div className="max-w-6xl mx-auto flex justify-between items-center px-6">
-        <h1 className="text-xl font-bold accent-gradient-text">Ainy Gupta</h1>
+    <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 pt-3">
+      <nav
+        aria-label="Primary Navigation"
+        className="max-w-6xl mx-auto glass-nav border rounded-2xl px-4 sm:px-6 h-16 flex items-center justify-between shadow-sm"
+      >
+        {/* Brand */}
+        <a
+          href="#home"
+          className="flex items-center gap-3 group focus:outline-none"
+        >
+          <img
+            src={PROFILE.photo}
+            alt={PROFILE.name}
+            className="w-9 h-9 rounded-full object-cover border border-[#f28466]/40"
+          />
+          <div className="leading-tight">
+            <span className="block text-sm font-bold text-slate-900 dark:text-white tracking-tight">
+              {PROFILE.name}
+            </span>
+            <span className="block text-[11px] font-medium text-[#5b4d9e] dark:text-[#c4b5fd]">
+              {PROFILE.role}
+            </span>
+          </div>
+        </a>
 
-        <ul className="hidden md:flex gap-8 font-medium text-gray-700 dark:text-gray-200">
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              <a
-                href={link.href}
-                className="hover:text-accent transition-colors relative group"
-              >
-                {link.name}
-                <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300"></span>
-              </a>
-            </li>
-          ))}
+        {/* Desktop Links */}
+        <ul className="hidden md:flex items-center gap-1">
+          {NAV_LINKS.map((link) => {
+            const id = link.href.slice(1);
+            const isActive = activeSection === id;
+            return (
+              <li key={link.name}>
+                <a
+                  href={link.href}
+                  className={`px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? "accent-badge font-semibold"
+                      : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/5"
+                  }`}
+                >
+                  {link.name}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
-        <div className="flex items-center gap-3">
-          <div className="relative">
-            <button
-              onClick={() => setShowColorPicker(!showColorPicker)}
-              className="w-8 h-8 rounded-full border-2 border-white/50 shadow-md transition-transform hover:scale-110"
-              style={{ backgroundColor: "var(--accent-primary)" }}
-              aria-label="Choose accent color"
-            ></button>
-            {showColorPicker && (
-              <div className="absolute right-0 mt-2 p-3 glass-card rounded-xl flex gap-2 z-50">
-                {Object.entries(accentColors).map(([key, color]) => (
-                  <button
-                    key={key}
-                    onClick={() => {
-                      setAccent(key);
-                      setShowColorPicker(false);
-                    }}
-                    className={`w-7 h-7 rounded-full transition-transform hover:scale-110 ${
-                      accent === key ? "ring-2 ring-offset-2 ring-gray-400" : ""
-                    }`}
-                    style={{ backgroundColor: color.primary }}
-                    aria-label={color.name}
-                  ></button>
-                ))}
-              </div>
-            )}
-          </div>
-
+        {/* Right Controls */}
+        <div className="flex items-center gap-2">
           <button
-            onClick={() => setDarkMode(!darkMode)}
-            className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-lg transition-transform hover:scale-110"
-            aria-label="Toggle dark mode"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            className="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-[#c8563a] dark:hover:text-[#fda992] transition-colors cursor-pointer"
           >
-            {darkMode ? "☀️" : "🌙"}
+            {theme === "dark" ? <FiSun size={18} /> : <FiMoon size={18} />}
           </button>
 
           <button
-            className="md:hidden text-2xl text-gray-700 dark:text-gray-200"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
+            className="md:hidden w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-700 dark:text-slate-200 cursor-pointer"
           >
-            ☰
+            {mobileOpen ? <FiX size={20} /> : <FiMenu size={20} />}
           </button>
         </div>
-      </div>
+      </nav>
 
-      {isOpen && (
-        <ul className="md:hidden flex flex-col gap-4 px-6 pt-4 pb-5 font-medium text-gray-700 dark:text-gray-200 glass mt-2">
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              <a
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="block hover:text-accent transition-colors"
-              >
-                {link.name}
-              </a>
-            </li>
-          ))}
-        </ul>
+      {/* Mobile Menu */}
+      {mobileOpen && (
+        <div className="md:hidden max-w-6xl mx-auto mt-2 glass-nav border rounded-2xl p-3 shadow-lg">
+          <ul className="space-y-1">
+            {NAV_LINKS.map((link) => {
+              const id = link.href.slice(1);
+              const isActive = activeSection === id;
+              return (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`block px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                      isActive
+                        ? "accent-badge font-semibold"
+                        : "text-slate-700 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5"
+                    }`}
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       )}
-    </nav>
+    </header>
   );
 }
 

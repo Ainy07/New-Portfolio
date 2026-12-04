@@ -4,20 +4,17 @@ from models import ContactForm
 from dotenv import load_dotenv
 import os
 
-load_dotenv()
-print("MAIL_USERNAME:", os.getenv("MAIL_USERNAME"))
-print("MAIL_FROM:", os.getenv("MAIL_FROM"))
-print("MAIL_PASSWORD:", os.getenv("MAIL_PASSWORD"))
+load_dotenv(override=True)
 router = APIRouter(prefix="/api/contact", tags=["Contact"])
 
 conf = ConnectionConfig(
     MAIL_USERNAME=os.getenv("MAIL_USERNAME"),
     MAIL_PASSWORD=os.getenv("MAIL_PASSWORD"),
     MAIL_FROM=os.getenv("MAIL_FROM"),
-    MAIL_PORT=int(os.getenv("MAIL_PORT")),
+    MAIL_PORT=int(os.getenv("MAIL_PORT", "465")),
     MAIL_SERVER=os.getenv("MAIL_SERVER"),
-    MAIL_STARTTLS=True,
-    MAIL_SSL_TLS=False,
+    MAIL_STARTTLS=False,
+    MAIL_SSL_TLS=True,
     USE_CREDENTIALS=True,
 )
 

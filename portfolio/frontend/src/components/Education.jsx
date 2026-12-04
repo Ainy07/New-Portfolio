@@ -1,49 +1,92 @@
+import { FiAward, FiBookOpen, FiCalendar, FiMapPin } from "react-icons/fi";
+import { CERTIFICATIONS, EDUCATION } from "../data/portfolioData";
+import Reveal from "./Reveal";
+import TiltCard from "./TiltCard";
+
 function Education() {
-  const education = [
-    {
-      degree: "BSc Electronics",
-      institute: "P. M. B. Gujarati Science College, DAVV University",
-      location: "Indore",
-      duration: "2019 – 2022",
-      note: "Built a foundation in circuits, systems thinking, and problem-solving that later carried over into backend architecture.",
-    },
-    {
-      degree: "Full Stack Development (Python)",
-      institute: "PPTS",
-      location: "Indore",
-      duration: "May 2022 – Nov 2022",
-      note: "Hands-on training in Python, Django, databases, and frontend basics — the launchpad into professional backend engineering.",
-    },
-  ];
-
   return (
-    <section id="education" className="py-24 px-6 md:px-12 bg-black">
-      <div className="max-w-3xl mx-auto text-center mb-16">
-        <p className="text-accent font-medium mb-2 tracking-wide">My background</p>
-        <h2 className="text-3xl font-bold text-white">Education</h2>
-      </div>
+    <section id="education" className="py-20 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto space-y-10">
+        {/* Header */}
+        <div className="max-w-2xl">
+          <p className="text-xs font-mono uppercase tracking-widest text-[#5b4d9e] dark:text-[#c4b5fd] font-semibold mb-2">
+            Credentials
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+            Education &amp; Certifications
+          </h2>
+        </div>
 
-      <div className="max-w-2xl mx-auto relative">
-        <div className="absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-white/20 via-white/10 to-transparent"></div>
-
-        <div className="space-y-12">
-          {education.map((edu, idx) => (
-            <div key={idx} className="relative pl-10">
-              <div className="absolute left-0 top-1.5 w-4 h-4 rounded-full flex items-center justify-center">
-                <div
-                  className="w-4 h-4 rounded-full"
-                  style={{ backgroundColor: "var(--accent-primary)" }}
-                ></div>
-              </div>
-
-              <h3 className="text-lg font-semibold text-white mb-1">{edu.degree}</h3>
-              <p className="text-sm text-gray-500 mb-1">{edu.duration}</p>
-              <p className="text-gray-400 font-medium mb-3">
-                {edu.institute} <span className="text-gray-600">·</span> {edu.location}
-              </p>
-              <p className="text-sm text-gray-500 leading-relaxed">{edu.note}</p>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Education Column */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+              <FiBookOpen className="text-[#5b4d9e] dark:text-[#c4b5fd]" size={16} />
+              Education
+            </h3>
+            <div className="space-y-4">
+              {EDUCATION.map((edu, idx) => (
+                <Reveal key={edu.degree} delay={idx * 70}>
+                  <TiltCard
+                    as="article"
+                    maxTilt={2.5}
+                    className="glass-card glass-card-hover rounded-2xl p-6"
+                  >
+                  <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+                    <h4 className="text-lg font-bold text-slate-900 dark:text-white">
+                      {edu.degree}
+                    </h4>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 text-slate-700 dark:text-slate-300">
+                      <FiCalendar size={12} className="text-[#5b4d9e] dark:text-[#c4b5fd]" />
+                      {edu.duration}
+                    </span>
+                  </div>
+                  <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                    {edu.institution}
+                  </p>
+                  <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                    <FiMapPin size={12} />
+                    {edu.location}
+                  </p>
+                  </TiltCard>
+                </Reveal>
+              ))}
             </div>
-          ))}
+          </div>
+
+          {/* Certifications Column */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+              <FiAward className="text-[#5b4d9e] dark:text-[#c4b5fd]" size={16} />
+              Certifications
+            </h3>
+            <div className="space-y-4">
+              {CERTIFICATIONS.map((cert, idx) => (
+                <Reveal key={cert.credentialId} delay={idx * 70}>
+                  <TiltCard
+                    as="article"
+                    maxTilt={2.5}
+                    className="glass-card glass-card-hover rounded-2xl p-6"
+                  >
+                  <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+                    <h4 className="text-lg font-bold text-slate-900 dark:text-white">
+                      {cert.title}
+                    </h4>
+                    <span className="accent-badge text-xs font-mono px-2.5 py-1 rounded-lg">
+                      {cert.issued}
+                    </span>
+                  </div>
+                  <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                    {cert.issuer}
+                  </p>
+                  <p className="mt-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+                    Credential ID: {cert.credentialId}
+                  </p>
+                  </TiltCard>
+                </Reveal>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

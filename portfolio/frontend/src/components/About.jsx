@@ -1,205 +1,134 @@
-import { useEffect, useRef, useState } from "react";
 import {
-  TbUser,
-  TbRocket,
-  TbBrandAws,
-  TbDatabase,
+  TbBrain,
+  TbCloudComputing,
+  TbDatabaseSearch,
+  TbServerCog,
+  TbSparkles,
 } from "react-icons/tb";
+import { ABOUT } from "../data/portfolioData";
+import Reveal from "./Reveal";
+import TiltCard from "./TiltCard";
 
-function FadeInText({ children }) {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(-1);
-
-  useEffect(() => {
-    const words = children.trim().split(/\s+/);
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          let i = 0;
-
-          const interval = setInterval(() => {
-            setVisible(i);
-            i++;
-
-            if (i >= words.length) {
-              clearInterval(interval);
-            }
-          }, 40);
-
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    if (ref.current) observer.observe(ref.current);
-
-    return () => observer.disconnect();
-  }, [children]);
-
-  const words = children.trim().split(/\s+/);
-
-  return (
-    <p
-      ref={ref}
-      className="text-sm leading-7 text-gray-400"
-    >
-      {words.map((word, i) => (
-        <span
-          key={i}
-          style={{
-            display: "inline-block",
-            marginRight: "6px",
-            color: i <= visible ? "#d1d5db" : "#374151",
-            transition: "all .3s ease",
-          }}
-        >
-          {word}
-        </span>
-      ))}
-    </p>
-  );
-}
-
-const stats = [
-  {
-    icon: TbRocket,
-    value: "80%",
-    title: "Performance Boost",
-  },
-  {
-    icon: TbBrandAws,
-    value: "AWS",
-    title: "Cloud Deployment",
-  },
-  {
-    icon: TbDatabase,
-    value: "SQL + NoSQL",
-    title: "Databases",
-  },
-];
+const EXPERTISE_ICONS = [TbServerCog, TbBrain, TbDatabaseSearch, TbCloudComputing];
 
 function About() {
   return (
-    <section
-      id="about"
-      className="py-24 px-6 md:px-12 bg-black"
-    >
-      <div className="max-w-3xl mx-auto text-center mb-16">
-        <p className="text-accent font-medium mb-2 tracking-wide">
-          Get to know me
-        </p>
+    <section id="about" className="py-20 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto space-y-10">
+        {/* Section Header */}
+        <Reveal>
+          <div className="max-w-2xl">
+            <p className="text-xs font-mono uppercase tracking-widest text-[#5b4d9e] dark:text-[#c4b5fd] font-semibold mb-2">
+              About Me
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+              Engineering Reliable Backends &amp; Production AI
+            </h2>
+          </div>
+        </Reveal>
 
-        <h2 className="text-3xl font-bold text-white">
-          About Me
-        </h2>
-
-        <p className="text-gray-500 mt-3 max-w-xl mx-auto">
-          Passionate about building scalable backend systems,
-          secure APIs, and high-performance applications.
-        </p>
-      </div>
-
-      <div className="max-w-5xl mx-auto">
-
-        {/* Main Card */}
-
-        <div className="glass-card rounded-2xl p-8">
-
-          <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
-
-            <div className="flex items-center gap-3">
-
+        {/* Creative Split Layout: Summary + Floating Glass Highlights */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <Reveal className="lg:col-span-7 flex" delay={60}>
+            <div className="glass-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between w-full relative overflow-hidden">
               <div
-                className="w-12 h-12 rounded-full flex items-center justify-center text-xl"
-                style={{
-                  background:
-                    "rgba(var(--accent-rgb),0.12)",
-                  color: "var(--accent-light)",
-                }}
-              >
-                <TbUser />
-              </div>
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-16 -right-16 w-48 h-48 rounded-full opacity-15 blur-3xl accent-gradient"
+              />
+              <div className="space-y-4 relative z-10">
+                <div className="flex flex-wrap gap-2 pb-1">
+                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-900/10 dark:border-white/10">
+                    API Architecture
+                  </span>
+                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-900/10 dark:border-white/10">
+                    RAG &amp; Vector Search
+                  </span>
+                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-900/10 dark:border-white/10">
+                    LLMOps &amp; Observability
+                  </span>
+                </div>
 
-              <div>
-                <h3 className="text-xl font-semibold text-white">
-                  Backend Engineer
-                </h3>
-
-                <p className="text-gray-500 text-sm">
-                  Python • Django • FastAPI
+                <p className="text-base sm:text-lg text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
+                  {ABOUT.summary}
+                </p>
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {ABOUT.secondarySummary}
                 </p>
               </div>
 
+              {/* Technical Interests */}
+              <div className="mt-8 pt-6 border-t border-slate-900/10 dark:border-white/10 relative z-10">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                  <TbSparkles
+                    className="text-[#5b4d9e] dark:text-[#c4b5fd]"
+                    size={16}
+                  />
+                  Technical Interests
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {ABOUT.technicalInterests.map((interest) => (
+                    <span
+                      key={interest}
+                      className="accent-badge px-3 py-1.5 rounded-xl text-xs font-medium"
+                    >
+                      {interest}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
+          </Reveal>
 
-            <span
-              className="px-4 py-2 rounded-full text-xs font-medium"
-              style={{
-                background:
-                  "rgba(var(--accent-rgb),0.12)",
-                color: "var(--accent-light)",
-              }}
-            >
-              2+ Years Experience
-            </span>
-
+          {/* Professional Highlights */}
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {ABOUT.highlights.map((item, idx) => (
+              <Reveal key={item.label} delay={100 + idx * 50} className="flex">
+                <TiltCard className="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between w-full">
+                  <span className="text-2xl sm:text-3xl font-extrabold accent-gradient-text">
+                    {item.metric}
+                  </span>
+                  <div className="mt-3">
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                      {item.label}
+                    </h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </div>
+                </TiltCard>
+              </Reveal>
+            ))}
           </div>
-
-          <div className="space-y-6">
-
-            <FadeInText>
-             I am a Backend Engineer with 2+ years of experience designing and developing scalable, secure, and high-performance backend applications using Python, Django, Django REST Framework, and FastAPI. I specialize in building RESTful APIs with authentication, API security, rate limiting, encryption, and clean architecture to ensure reliable and production-ready systems.
-
-            </FadeInText>
-
-            <FadeInText>
-             I have optimized backend performance by up to 80% through Redis caching, SQL query optimization, asynchronous processing, and efficient database design. My experience includes working with PostgreSQL, MySQL, MongoDB, Firebase Cloud Messaging (FCM), AWS cloud services, Docker, and CI/CD pipelines to build scalable and maintainable applications.
-
-            </FadeInText>
-
-            <FadeInText>
-             Along with backend development, I have worked on React-based admin dashboards, API integrations, payment gateway integrations, inventory and order management systems, and real-time notification services. I enjoy solving complex backend challenges, writing clean and maintainable code, and continuously learning modern technologies to build secure, scalable, and high-quality software solutions.
-            </FadeInText>
-
-          </div>
-
         </div>
 
-        {/* Stats */}
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
-                {stats.map((item) => {
-                    const Icon = item.icon;
-
-                    return (
-                    <div
-                        key={item.title}
-                        className="glass-card rounded-xl p-4 hover:-translate-y-1 transition-all duration-300"
-                    >
-                        <div
-                        className="w-8 h-8 rounded-full flex items-center justify-center text-base mb-3"
-                        style={{
-                            background: "rgba(var(--accent-rgb),0.12)",
-                            color: "var(--accent-light)",
-                        }}
-                        >
-                        <Icon />
-                        </div>
-
-                        <h3 className="text-xl font-bold text-white">
-                        {item.value}
-                        </h3>
-
-                        <p className="text-[11px] text-gray-500 mt-1 leading-4">
-                        {item.title}
-                        </p>
+        {/* Areas of Expertise */}
+        <div>
+          <Reveal>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">
+              Areas of Expertise
+            </h3>
+          </Reveal>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {ABOUT.areasOfExpertise.map((area, index) => {
+              const Icon = EXPERTISE_ICONS[index % EXPERTISE_ICONS.length];
+              return (
+                <Reveal key={area.title} delay={index * 60} className="flex">
+                  <TiltCard className="glass-card glass-card-hover rounded-2xl p-6 w-full">
+                    <div className="w-10 h-10 rounded-xl accent-badge flex items-center justify-center mb-4">
+                      <Icon size={20} />
                     </div>
-                    );
-                })}
-                </div>
-
+                    <h4 className="text-base font-semibold text-slate-900 dark:text-white mb-2">
+                      {area.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                      {area.description}
+                    </p>
+                  </TiltCard>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );
