@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel
 
 from typing import Optional, List
 
@@ -17,9 +17,3 @@ class Project(BaseModel):
 class Skill(BaseModel):
     name: str
     percentage: int
-
-class ContactForm(BaseModel):
-    name: str
-    email: EmailStr
-    subject: str
-    message: str

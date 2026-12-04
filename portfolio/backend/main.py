@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import projects, skills, contact
+from routers import projects, skills
 
 app = FastAPI(title="Ainy Gupta Portfolio API")
 
@@ -14,7 +14,6 @@ app.add_middleware(
 
 app.include_router(projects.router)
 app.include_router(skills.router)
-app.include_router(contact.router)
 
 @app.get("/")
 def root():
