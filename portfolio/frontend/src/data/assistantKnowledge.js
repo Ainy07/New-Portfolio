@@ -20,7 +20,7 @@ export const SUGGESTED_QUESTIONS = [
 ];
 
 export const WELCOME_MESSAGE =
-  "Hi! I'm Ainy's AI Portfolio Assistant. Ask me about her 2.4+ years of experience as a Backend & AI Engineer, her RAG & Agentic AI work, technical skills, projects, or how to get in touch.";
+  "Hi! I'm Ainy's AI Portfolio Assistant. Ask me about her 3+ years of experience as a Backend & AI Engineer, her RAG & Agentic AI work, technical skills, projects, or how to get in touch.";
 
 export function answerPortfolioQuestion(rawQuery) {
   const q = rawQuery.trim().toLowerCase();

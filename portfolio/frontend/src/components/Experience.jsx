@@ -17,7 +17,7 @@ function Experience() {
               Professional Experience
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
-              2.4+ years of hands-on engineering across backend APIs, microservices, cloud deployment, and production AI systems.
+              3+ years of hands-on engineering across backend APIs, microservices, cloud deployment, and production AI systems.
             </p>
           </div>
         </Reveal>

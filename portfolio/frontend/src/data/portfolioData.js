@@ -2,7 +2,7 @@ export const PROFILE = {
   name: "Ainy Gupta",
   role: "Backend & AI Engineer",
   tagline: "Building Scalable Backend Systems & Intelligent AI Applications.",
-  experienceBadge: "2.4+ Years of Professional Experience",
+  experienceBadge: "3+ Years of Professional Experience",
   location: "Jaipur, India",
   hometown: "Satna, MP",
   phone: "+91 7566248929",
@@ -15,7 +15,7 @@ export const PROFILE = {
 
   photo: "/profile.jpeg",
   heroHighlights: [
-    "2.4+ Years of Professional Experience",
+    "3+ Years of Professional Experience",
     "Backend Engineering",
     "Generative AI & LLM Applications",
     "RAG & Agentic AI",
@@ -25,7 +25,7 @@ export const PROFILE = {
 
 export const ABOUT = {
   summary:
-    "I am a Backend & AI Engineer with 2.4+ years of professional experience building scalable backend systems, secure APIs, and AI-powered applications. My experience includes Python, FastAPI, Django, REST APIs, PostgreSQL, Redis, AWS, LLMs, RAG, AI Agents, and vector databases.",
+    "I am a Backend & AI Engineer with 3+ years of professional experience building scalable backend systems, secure APIs, and AI-powered applications. My experience includes Python, FastAPI, Django, REST APIs, PostgreSQL, Redis, AWS, LLMs, RAG, AI Agents, and vector databases.",
   secondarySummary:
     "I focus on designing clean, production-grade architectures—optimizing API performance by up to 80–83% with Redis caching, implementing robust authentication and role-based access control, and engineering observable RAG pipelines and agentic AI workflows.",
   highlights: [
@@ -40,7 +40,7 @@ export const ABOUT = {
       detail: "Delivered reusable DRF APIs with 25% error reduction across Agile teams.",
     },
     {
-      metric: "2.4+ Yrs",
+      metric: "3+ Yrs",
       label: "Production Experience",
       detail: "Shipping scalable Python backends, cloud deployments, and LLM applications.",
     },
